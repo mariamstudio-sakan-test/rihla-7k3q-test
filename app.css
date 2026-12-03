@@ -78,3 +78,6 @@ select.pct:focus{background:#fff3ef}
  .tw:not(.hab) td[contenteditable]{min-width:0;padding:4px 5px;word-break:break-word}
 }
 th{overflow-wrap:anywhere}
+
+input.dtp,input.nmp{width:100%;min-height:52px;border:0;background:transparent;font-size:13px;text-align:center;color:var(--ink);outline:0;padding:0 2px;font-family:inherit}
+input.nmp{font-size:17px}
