@@ -67,3 +67,14 @@ nav a{flex:0 0 auto;padding:6px 14px;border-radius:999px;background:#fff;border:
  .ruled{height:42px}
 }
 @media print{.sheet.land td,.sheet.land .hab td.day,.sheet.land .hab td.name{height:38px}.sheet.land th{padding:4px 0}}
+
+select.pct{width:100%;height:100%;min-height:52px;border:0;background:transparent;font-size:17px;text-align:center;text-align-last:center;color:var(--ink);appearance:none;-webkit-appearance:none;outline:0;direction:ltr}
+select.pct:focus{background:#fff3ef}
+@media screen and (max-width:700px){
+ .tw:not(.hab){overflow-x:visible}
+ .tw:not(.hab) table{min-width:0;table-layout:fixed}
+ .tw:not(.hab) th{font-size:12px;padding:6px 2px;line-height:1.4}
+ .tw:not(.hab) td{font-size:15px}
+ .tw:not(.hab) td[contenteditable]{min-width:0;padding:4px 5px;word-break:break-word}
+}
+th{overflow-wrap:anywhere}
