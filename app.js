@@ -17,6 +17,7 @@ function tableEl(id,cols,n0,o){o=o||{};var checks=o.checks||[],num=o.num;
  function addRow(r,k){var tr=el('tr');cols.forEach(function(c,j){var td=el('td');
    if(checks.indexOf(j)>-1){var b=el('span','ck'+(r[j]?' on':''));b.setAttribute('role','checkbox');td.appendChild(b);paintable(b,function(v){r[j]=v?1:'';save()},function(){return !!r[j]})}
    else if(o.sel&&o.sel.indexOf(j)>-1){var se=el('select','pct');var v=String(r[j]||'').replace(/[^\d.]/g,'');var vals=['']; for(var q=0;q<=100;q+=10)vals.push(String(q));if(v&&vals.indexOf(v)<0)vals.push(v);vals.forEach(function(x){var op=el('option',null,x===''?'—':x+'%');op.value=x;if(x===v)op.selected=true;se.appendChild(op)});se.onchange=function(){r[j]=se.value;save()};td.appendChild(se)}
+   else if(o.dt&&o.dt.indexOf(j)>-1||o.nm&&o.nm.indexOf(j)>-1){var isd=o.dt&&o.dt.indexOf(j)>-1;var ip=el('input',isd?'dtp':'nmp');ip.type=isd?'date':'number';if(!isd){ip.min=0;ip.inputMode='numeric'}var vv=String(r[j]||'');if(isd&&/^\d{4}-\d{2}-\d{2}$/.test(vv)||!isd&&/^\d+(\.\d+)?$/.test(vv))ip.value=vv;ip.oninput=function(){r[j]=ip.value;save()};td.appendChild(ip)}
    else if(num&&j===0){td.textContent=k+1}
    else{td.contentEditable='true';td.textContent=r[j]||'';td.addEventListener('input',function(){r[j]=td.textContent;save()})}
    tr.appendChild(td)});t.appendChild(tr)}
@@ -63,13 +64,13 @@ b4b.appendChild(tableEl('plan',['الأسبوع','الهدف الرئيسي','خ
 /* 5 */
 var b5=sheet('s5','العبادات وصيام ما فاتك',{nav:'العبادات'});
 b5.appendChild(tipbox('وزّعي أيام القضاء على الأسابيع بدل تأجيلها كلها، وثبّتي وردكِ من القرآن والسنن بقدرٍ تقدرين عليه، وخصّصي وقتاً لتصفية القلب.'));
-b5.appendChild(tableEl('fast',['م','اليوم والتاريخ','نوع الصيام: قضاء / اثنين وخميس / أيام بيض','تم؟ ✓','ملاحظة'],6,{w:[7,20,33,10,30],num:1,checks:[3]}));
+b5.appendChild(tableEl('fast',['م','اليوم والتاريخ','نوع الصيام: قضاء / اثنين وخميس / أيام بيض','تم؟ ✓','ملاحظة'],6,{w:[6,30,26,10,28],num:1,checks:[3],dt:[1]}));
 var b5b=sheet('s5b','ورد القرآن والسنن اليومية');
 b5b.appendChild(tableEl('wird',['الأسبوع / اليوم','ورد القرآن','صلاة الضحى','الوتر','أذكار الصباح والمساء','الاستغفار'],8,{w:[19,17,16,14,20,14]}));
 /* 6 */
 var b6=sheet('s6','تنظيم الحياة والوقت',{nav:'الحياة والوقت'});
 b6.appendChild(tipbox('صفّي الالتزامات المؤجلة واحدة واحدة، وابني روتين النوم والعمل بالتدريج، وخفّفي ما يثقل عليكِ قبل رمضان.'));
-b6.appendChild(tableEl('tasks',['المهمة أو الالتزام','الأولوية','الموعد المقترح','الحالة ✓'],6,{w:[40,16,26,18],checks:[3]}));
+b6.appendChild(tableEl('tasks',['المهمة أو الالتزام','الأولوية','الموعد المقترح','الحالة ✓'],6,{w:[34,14,36,16],checks:[3],dt:[2]}));
 var b6b=sheet('s6b','تصميم روتيني اليومي');
 b6b.appendChild(tableEl('routine',['الفترة الزمنية','روتيني الحالي','التعديل المقترح لرمضان'],8,{w:[24,38,38]}));
 /* 7 */
@@ -87,7 +88,7 @@ b8.appendChild(tableEl('study',['اسم الكورس / المشروع','المت
 /* 9 */
 var b9=sheet('s9','كتب مفيدة',{nav:'كتب مفيدة'});
 b9.appendChild(tipbox('اختاري كتباً تُزكّي النفس، وكتاباً في تدبر القرآن، وقراءة خفيفة تُؤنسكِ.'));
-b9.appendChild(tableEl('books',['اسم الكتاب','التصنيف: روحانيات / تدبر / تنظيم','عدد الصفحات','التقدم','أهم فائدة خرجت بها'],5,{w:[22,24,14,12,28],sel:[3]}));
+b9.appendChild(tableEl('books',['اسم الكتاب','التصنيف: روحانيات / تدبر / تنظيم','عدد الصفحات','التقدم','أهم فائدة خرجت بها'],5,{w:[22,24,14,12,28],sel:[3],nm:[2]}));
 /* 10 closing */
 var CL=['ها نحن نطوي صفحات رجب وشعبان، وقد مشينا في هذه الرحلة خطوةً بخطوة؛ نجبر ما انكسر، ونُتمّ ما استطعنا من قضاءٍ أو وردٍ أو سعيٍ هادئ، ونُرتّب بيوتنا وأوقاتنا لنستقبل رمضان بقلبٍ أقرب وأخفّ.','لا ننظر اليوم إلى ما لم يكتمل بعتبٍ أو حسرة، بل ننظر بامتنانٍ إلى كل خطوةٍ خطوناها، وكل نيةٍ أصلحناها، وكل لحظةٍ عدنا فيها إلى الله بصدق. فالرحلة لم تكن عن الكمال، بل عن الصدق والمحاولة والاستمرار.','والآن... تتهيأ القلوب لليلةٍ تُفتح فيها أبواب الخير والرحمة؛ فاللهم بلّغنا رمضان ونحن في أحسن حال، وأعنّا فيه على الصيام والقيام وتلاوة القرآن، واجعله بداية خيرٍ وطمأنينةٍ لنا ولمن نحب.'];
 var b10=sheet('s10','خواطر وامتنان في ختام شعبان... أهلاً بضيفنا الكريم',{nav:'الختام'});
