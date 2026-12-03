@@ -40,7 +40,7 @@ function habits(id,title,month,nav){var b=sheet(id,title,{land:true,nav:nav});va
  rows.forEach(addRow);wrap.appendChild(t);b.appendChild(wrap);
  var a=el('div','acts');var add=el('button','btn','إضافة صف');add.type='button';add.onclick=function(){var r={n:'',d:[]};rows.push(r);addRow(r);save()};a.appendChild(add);a.appendChild(resetBtn(function(){delete S[key];save();location.reload()}));b.appendChild(a)}
 /* ---- pages ---- */
-var cv=el('img','cover');cv.src='cover.jpg';cv.alt='';app.appendChild(cv);
+var cv=el('img','cover');cv.src=IMG.cover;cv.alt='';app.appendChild(cv);
 var WEL=['لا يبدأ رمضان في أول ليلة من لياليه، بل يبدأ من لحظة صدقٍ نُصلح فيها النية، ونُخفّف فيها عن أنفسنا ثِقل المهام المؤجلة، ونُعوّد أرواحنا على القرب والسكينة خطوة بخطوة.','جعل الله رجب وشعبان جسر عبورٍ لطيف؛ لنُقضي ما فاتنا، ونُرتّب بيوتنا وأوقاتنا، ونُنظّم أوراقنا وأفكارنا، فلا ندخل الشهر الكريم ونحن مُرهقون أو مُشتّتون، بل ندخله بقلبٍ أخفّ، وذهنٍ أصفى، وخطواتٍ ثابتة.','هذه المفكرة ليست سباقاً مع الزمن ولا قائمة ضغط؛ هي رفيقتكِ الهادئة لتُتابعي تقدّمكِ برفق ومرونة: إن سرتِ أسرع فخير، وإن تعثرتِ يوماً فابدئي من جديد دون لوم. فالعبرة بالاستمرار، والجمال في أن نصل إلى رمضان وقد استعددنا له كما يليق بضيفٍ عزيز.'];
 var b=sheet('s1','قبل أن يطرق رمضان الأبواب... نُهيّئ القلب والمكان',{nav:'الافتتاحية'});
 b.appendChild(tipbox(WEL.map(function(p){return '<p style="margin:0 0 8px">'+p+'</p>'}).join('')));
@@ -93,7 +93,7 @@ var b10=sheet('s10','خواطر وامتنان في ختام شعبان... أه�
 b10.appendChild(tipbox(CL.map(function(p){return '<p style="margin:0 0 8px">'+p+'</p>'}).join('')));
 var b10b=sheet('s10b','خواطر وامتنان في ختام شعبان');
 [['أكثر شيء ممتنة له في رحلتي خلال رجب وشعبان:',2],['أجمل أثر أو عادة لمستُ تغيّرها في نفسي أو يومي:',2],['دعوات وأمنيات أضعها بين يدي الله مع بداية رمضان:',3]].forEach(function(g,gi){b10b.appendChild(el('div','lbl',g[0]));for(var i=0;i<g[1];i++)(function(k){var d=el('div','ruled');d.contentEditable='true';d.textContent=S[k]||'';d.oninput=function(){S[k]=d.textContent;save()};b10b.appendChild(d)})('cl'+gi+'-'+i)});
-var bk=el('img','cover');bk.src='back.jpg';bk.alt='';app.appendChild(bk);
+var bk=el('img','cover');bk.src=IMG.back;bk.alt='';app.appendChild(bk);
 var tl=el('div','tools');var pr=el('button','btn','طباعة PDF / A4');pr.type='button';pr.onclick=function(){window.print()};tl.appendChild(pr);app.appendChild(tl);
 /* nav */
 var nav=el('nav','noprint');navItems.forEach(function(n){var a=el('a',null,n[1]);a.href='#'+n[0];nav.appendChild(a)});document.body.appendChild(nav);
