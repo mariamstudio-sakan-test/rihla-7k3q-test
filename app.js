@@ -16,6 +16,7 @@ function tableEl(id,cols,n0,o){o=o||{};var checks=o.checks||[],num=o.num;
  var wrap=el('div','tw'),t=el('table'),h='<tr>'+cols.map(function(c,j){return '<th style="width:'+o.w[j]+'%">'+c+'</th>'}).join('')+'</tr>';t.innerHTML=h;
  function addRow(r,k){var tr=el('tr');cols.forEach(function(c,j){var td=el('td');
    if(checks.indexOf(j)>-1){var b=el('span','ck'+(r[j]?' on':''));b.setAttribute('role','checkbox');td.appendChild(b);paintable(b,function(v){r[j]=v?1:'';save()},function(){return !!r[j]})}
+   else if(o.sel&&o.sel.indexOf(j)>-1){var se=el('select','pct');var v=String(r[j]||'').replace(/[^\d.]/g,'');var vals=['']; for(var q=0;q<=100;q+=10)vals.push(String(q));if(v&&vals.indexOf(v)<0)vals.push(v);vals.forEach(function(x){var op=el('option',null,x===''?'—':x+'%');op.value=x;if(x===v)op.selected=true;se.appendChild(op)});se.onchange=function(){r[j]=se.value;save()};td.appendChild(se)}
    else if(num&&j===0){td.textContent=k+1}
    else{td.contentEditable='true';td.textContent=r[j]||'';td.addEventListener('input',function(){r[j]=td.textContent;save()})}
    tr.appendChild(td)});t.appendChild(tr)}
@@ -82,7 +83,7 @@ b7c.appendChild(tableEl('recipes',['اسم الوصفة / التجهيز','ال�
 /* 8 */
 var b8=sheet('s8','الدراسة والكورسات والعمل',{nav:'الدراسة والعمل'});
 b8.appendChild(tipbox('أنهي المسارات العالقة، وجهّزي أعمالكِ قبل رمضان، واختاري هدفاً واحداً واقعياً.'));
-b8.appendChild(tableEl('study',['اسم الكورس / المشروع','المتبقي منه','خطة الإنجاز قبل رمضان','نسبة التقدم %'],6,{w:[28,20,32,20]}));
+b8.appendChild(tableEl('study',['اسم الكورس / المشروع','المتبقي منه','خطة الإنجاز قبل رمضان','نسبة التقدم %'],6,{w:[28,20,32,20],sel:[3]}));
 /* 9 */
 var b9=sheet('s9','كتب مفيدة',{nav:'كتب مفيدة'});
 b9.appendChild(tipbox('اختاري كتباً تُزكّي النفس، وكتاباً في تدبر القرآن، وقراءة خفيفة تُؤنسكِ.'));
