@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var KEY='rihla-rajab-shaban-v1',FOOT='إعداد: معلمة مريم رضا';
+var KEY='rihla-rajab-shaban-v1',FOOT='Mariam studio';
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}updateDash()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
